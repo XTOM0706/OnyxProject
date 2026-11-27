@@ -1,0 +1,23 @@
+type	category	image_path	source	description
+file	cpu-profile	etc/init/onyx_perfd.rc	vendor/lineage/prebuilt/w527/etc/init/onyx_perfd.rc	onyx_perfd init service (class late_start, seclabel u:r:onyx_perfd)
+file	cpu-profile	etc/onyx_perfd.sh	vendor/lineage/prebuilt/w527/etc/onyx_perfd.sh	scene scheduler: per-app tiers, hints, apply_vm_tuning (sysctl), f2fs_gc_guard
+file	cpu-profile	etc/onyx/perfd.json	vendor/lineage/prebuilt/w527/etc/onyx/perfd.json	perfd default tiers/hints/per-app map
+file	cpu-profile	system_ext/priv-app/Settings/Settings.apk	packages/apps/Settings (OnyxBatteryPerf, PerformanceProfileSettings)	Settings entry for the CPU profile and zram
+file	zram	etc/init/onyx_zram.rc	vendor/lineage/prebuilt/w527/zram/onyx_zram.rc (PRODUCT_PACKAGES init_rc)	zram re-apply on pct/algo property changes and on boot_completed
+file	zram	bin/onyx_zram	vendor/lineage/prebuilt/w527/zram/onyx_zram.c (PRODUCT_PACKAGES)	zram size share + algorithm + swapon
+file	sched	etc/init/onyx_prefetch.rc	vendor/lineage/prebuilt/w527/etc/init/onyx_prefetch.rc	stop idle iorapd when app prefetch (readahead) is off
+file	doze	etc/init/onyx_hall.rc	vendor/lineage/prebuilt/w527/etc/init/onyx_hall.rc	hall thresholds + sys.onyx.hall.recal retrigger chain
+file	doze	etc/onyx_hall.sh	vendor/lineage/prebuilt/w527/etc/onyx_hall.sh	hall threshold apply script (runs as u:r:onyx_hall)
+file	doze	bin/onyx_hall_cal	vendor/lineage/prebuilt/w527/hall/onyx_hall_cal.c (PRODUCT_PACKAGES)	hall calibration binary
+file	fp	etc/init/onyx_fp.rc	vendor/lineage/prebuilt/w527/etc/init/onyx_fp.rc	fingerprint HAL starter (\"onyx-fp\")
+file	fp	etc/onyx_fp_start.sh	vendor/lineage/prebuilt/w527/etc/onyx_fp_start.sh	fingerprint HAL start script
+file	props	build.prop	PRODUCT_SYSTEM_PROPERTIES (lineage_w527_arm64_ab.mk:36-53)	carrier of the perf/zram/scheduler properties
+prop	build.prop	persist.sys.onyx.zram_pct=	required build.prop key prefix
+prop	build.prop	persist.sys.onyx.zram_algo=	required build.prop key prefix
+prop	build.prop	sys.use_fifo_ui=	required build.prop key prefix
+prop	build.prop	debug.sf.latch_unsignaled=	required build.prop key prefix
+prop	build.prop	ro.iorapd.enable=	required build.prop key prefix
+sepolicy	etc/selinux/*.cil	onyx_perfd	required compiled SELinux domain in shipped policy
+sepolicy	etc/selinux/*.cil	onyx_zram	required compiled SELinux domain in shipped policy
+sepolicy	etc/selinux/*.cil	onyx_hall	required compiled SELinux domain in shipped policy
+sepolicy	etc/selinux/*.cil	onyx_fp	required compiled SELinux domain in shipped policy
